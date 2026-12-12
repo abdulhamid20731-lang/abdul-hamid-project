@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Gallery with Lightbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    <h1>Image Gallery</h1>
+    <p>Click on an image to view it larger</p>
+
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Search images..." aria-label="Search images">
+      <button class="upload-btn" id="uploadBtn" type="button">Upload photos</button>
+      <input type="file" id="uploadInput" accept="image/*" multiple hidden>
+    </div>
+
+    <nav class="filters" aria-label="Filter images">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="nature">Nature</button>
+      <button class="filter-btn" data-filter="city">City</button>
+      <button class="filter-btn" data-filter="animals">Animals</button>
+      <button class="filter-btn" data-filter="uploads">My Uploads</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="gallery" id="gallery">
+      <figure class="item" data-category="nature">
+        <img src="https://picsum.photos/id/1018/800/600" alt="Mountain lake" loading="lazy">
+        <figcaption>Mountain lake</figcaption>
+      </figure>
+      <figure class="item" data-category="city">
+        <img src="https://picsum.photos/id/1031/800/600" alt="City street" loading="lazy">
+        <figcaption>City street</figcaption>
+      </figure>
+      <figure class="item" data-category="animals">
+        <img src="https://picsum.photos/id/237/800/600" alt="Black puppy" loading="lazy">
+        <figcaption>Black puppy</figcaption>
+      </figure>
+      <figure class="item" data-category="nature">
+        <img src="https://picsum.photos/id/1015/800/600" alt="River valley" loading="lazy">
+        <figcaption>River valley</figcaption>
+      </figure>
+      <figure class="item" data-category="city">
+        <img src="https://picsum.photos/id/1067/800/600" alt="Night skyline" loading="lazy">
+        <figcaption>Night skyline</figcaption>
+      </figure>
+      <figure class="item" data-category="animals">
+        <img src="https://picsum.photos/id/1074/800/600" alt="Lion resting" loading="lazy">
+        <figcaption>Lion resting</figcaption>
+      </figure>
+      <figure class="item" data-category="nature">
+        <img src="https://picsum.photos/id/1043/800/600" alt="Forest path" loading="lazy">
+        <figcaption>Forest path</figcaption>
+      </figure>
+      <figure class="item" data-category="city">
+        <img src="https://picsum.photos/id/1048/800/600" alt="Old buildings" loading="lazy">
+        <figcaption>Old buildings</figcaption>
+      </figure>
+    </section>
+    <p class="empty-msg" id="emptyMsg" hidden>No images found. Try a different search or filter.</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lb-toolbar">
+      <button class="lb-btn" id="lbPlay" aria-label="Start slideshow">▶</button>
+      <button class="lb-btn" id="lbZoom" aria-label="Zoom">+</button>
+      <button class="lb-btn" id="lbDownload" aria-label="Download image">⬇</button>
+      <button class="lb-btn" id="lbFull" aria-label="Fullscreen">⛶</button>
+      <button class="lb-btn" id="lbClose" aria-label="Close">✕</button>
+    </div>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">&#10094;</button>
+    <figure class="lb-figure">
+      <img id="lbImg" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
